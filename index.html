@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>JS ДЗ №1 (Модуль 1)</title>
+</head>
+<body>
+<script>
+"use strict";
+
+// Вспомогательная функция: безопасно превращаем ввод в число
+function toNumber(value) {
+  // заменяем запятую на точку (часто вводят 3,14)
+  const normalized = String(value).replace(",", ".").trim();
+  return Number(normalized);
+}
+
+// Меню: какое задание выполнить
+const task = prompt(
+  "Введите номер задания (1-10):\n" +
+  "1) Привет по имени\n" +
+  "2) Возраст по году рождения\n" +
+  "3) Периметр квадрата\n" +
+  "4) Площадь окружности\n" +
+  "5) Скорость (км/ч)\n" +
+  "6) Конвертер USD -> EUR\n" +
+  "7) Файлы на флешке (820 Мб)\n" +
+  "8) Шоколадки и сдача\n" +
+  "9) Трёхзначное наоборот\n" +
+  "10) Чётное или нет (без if/switch)"
+);
+
+switch (task) {
+  case "1": {
+    // 1) Имя -> "Привет, Имя!"
+    const name = prompt("Введите ваше имя:");
+    alert("Привет, " + name + "!");
+    break;
+  }
+
+  case "2": {
+    // 2) Год рождения -> возраст. Текущий год хранить в константе.
+    const CURRENT_YEAR = 2026; // при необходимости поменяйте на актуальный
+    const birthYear = toNumber(prompt("Введите год рождения (например, 2000):"));
+    const age = CURRENT_YEAR - birthYear;
+    alert("Вам примерно: " + age + " лет(года).");
+    break;
+  }
+
+  case "3": {
+    // 3) Периметр квадрата: P = 4a
+    const a = toNumber(prompt("Введите длину стороны квадрата:"));
+    const p = 4 * a;
+    alert("Периметр квадрата: " + p);
+    break;
+  }
+
+  case "4": {
+    // 4) Площадь окружности: S = πr²
+    const r = toNumber(prompt("Введите радиус окружности:"));
+    const s = Math.PI * r * r;
+    alert("Площадь окружности: " + s);
+    break;
+  }
+
+  case "5": {
+    // 5) Скорость: v = s / t
+    const distanceKm = toNumber(prompt("Введите расстояние между городами (км):"));
+    const hours = toNumber(prompt("За сколько часов хотите добраться?"));
+    const speed = distanceKm / hours;
+    alert("Нужная скорость: " + speed + " км/ч");
+    break;
+  }
+
+  case "6": {
+    // 6) Конвертер валют: USD -> EUR, курс в константе
+    const USD_TO_EUR = 0.92; // пример курса, можно заменить вашим
+    const usd = toNumber(prompt("Введите сумму в долларах (USD):"));
+    const eur = usd * USD_TO_EUR;
+    alert("Это примерно: " + eur + " EUR");
+    break;
+  }
+
+  case "7": {
+    // 7) Сколько файлов по 820 Мб помещается на флешку
+    // 1 Гб = 1024 Мб (в учебных задачах обычно так)
+    const gb = toNumber(prompt("Введите объём флешки (Гб):"));
+    const totalMb = gb * 1024;
+    const fileSizeMb = 820;
+    const count = Math.floor(totalMb / fileSizeMb);
+    alert("Файлов по 820 Мб поместится: " + count);
+    break;
+  }
+
+  case "8": {
+    // 8) Сколько шоколадок и сдача
+    const money = toNumber(prompt("Сколько денег в кошельке?"));
+    const price = toNumber(prompt("Цена одной шоколадки?"));
+    const count = Math.floor(money / price);
+    const change = money - count * price;
+    alert("Шоколадок: " + count + "\nСдача: " + change);
+    break;
+  }
+
+  case "9": {
+    // 9) Трёхзначное число -> наоборот (через %)
+    const n = Math.trunc(toNumber(prompt("Введите трёхзначное число (например, 123):")));
+    const a = n % 10;                // последняя цифра
+    const b = Math.trunc(n / 10) % 10; // средняя цифра
+    const c = Math.trunc(n / 100);     // первая цифра
+    const reversed = a * 100 + b * 10 + c;
+    alert("Наоборот: " + reversed);
+    break;
+  }
+
+  case "10": {
+    // 10) Чётное или нет — без if/switch (логические операторы)
+    const n = Math.trunc(toNumber(prompt("Введите целое число:")));
+    // (n % 2 === 0) -> true/false
+    // Через тернарный оператор (это не if/switch):
+    const result = (n % 2 === 0) ? "Чётное" : "Нечётное";
+    alert(result);
+    break;
+  }
+
+  default:
+    alert("Нужно ввести номер от 1 до 10.");
+}
+</script>
+</body>
+</html>
